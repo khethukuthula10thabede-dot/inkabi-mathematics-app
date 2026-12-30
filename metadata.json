@@ -1,0 +1,6 @@
+{
+  "name": "Inkabi Math 23rd",
+  "description": "INKABI MATHEMATICS 23RD — Educate • Learn • Excel. Online mathematics learning platform with role-based dashboards for Admin, Teachers, Students, and Class Representatives.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

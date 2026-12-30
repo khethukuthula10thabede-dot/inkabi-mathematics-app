@@ -1,0 +1,282 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Protected admin UID registry used by security rules.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Admin Firebase Auth UID." },
+        "email": { "type": "string", "description": "Verified admin email address." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Role-verified platform user profile with lockout and device binding.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "TEACHER", "STUDENT", "CLASS_REP"] },
+        "active": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "failedAttempts": { "type": "integer" },
+        "registeredDeviceId": { "type": "string" },
+        "registeredDeviceName": { "type": "string" },
+        "assignedClassIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "username", "fullName", "role", "active", "locked", "failedAttempts", "registeredDeviceId", "registeredDeviceName", "assignedClassIds", "createdAt", "updatedAt"]
+    },
+    "AccountInvite": {
+      "title": "AccountInvite",
+      "description": "Admin pre-authorized account invite keyed by lowercase email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["TEACHER", "STUDENT", "CLASS_REP"] },
+        "assignedClassIds": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "username", "fullName", "role", "assignedClassIds", "active", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Mathematics classroom managed by Admin and assigned Teacher.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "classRepUid": { "type": "string" },
+        "classRepName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "liveRoomUrl": { "type": "string" },
+        "liveRoomTitle": { "type": "string" },
+        "liveActive": { "type": "boolean" },
+        "scheduleText": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "grade", "subject", "description", "teacherUid", "teacherName", "classRepUid", "classRepName", "memberUids", "liveRoomUrl", "liveRoomTitle", "liveActive", "scheduleText", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Study material record inside a classroom.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "linkUrl": { "type": "string" },
+        "uploadedByUid": { "type": "string" },
+        "uploadedByName": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "linkUrl", "uploadedByUid", "uploadedByName", "teacherUid", "memberUids", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Test or examination inside a classroom.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "kind": { "type": "string", "enum": ["TEST", "EXAM"] },
+        "totalMarks": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "dueDateText": { "type": "string" },
+        "instructions": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "kind", "totalMarks", "durationMinutes", "dueDateText", "instructions", "teacherUid", "memberUids", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "MarkRecord": {
+      "title": "MarkRecord",
+      "description": "Individual student mark isolated to that student, teacher, and Admin.",
+      "type": "object",
+      "properties": {
+        "assessmentId": { "type": "string" },
+        "assessmentTitle": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "score": { "type": "integer" },
+        "totalMarks": { "type": "integer" },
+        "feedback": { "type": "string" },
+        "gradedByUid": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assessmentId", "assessmentTitle", "studentUid", "studentName", "score", "totalMarks", "feedback", "gradedByUid", "teacherUid", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Classroom announcement visible to enrolled class members.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "authorUid", "authorName", "authorRole", "teacherUid", "memberUids", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Student attendance entry isolated to student, teacher, and Admin.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LATE"] },
+        "markedByUid": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "studentUid", "studentName", "status", "markedByUid", "teacherUid", "createdAt", "updatedAt"]
+    },
+    "WhiteboardStroke": {
+      "title": "WhiteboardStroke",
+      "description": "Realtime collaborative whiteboard stroke synced in a classroom.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "strokeWidth": { "type": "number" },
+        "pointsEncoded": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "colorHex", "strokeWidth", "pointsEncoded", "teacherUid", "memberUids", "createdAt"]
+    },
+    "Competition": {
+      "title": "Competition",
+      "description": "Admin-managed mathematics competition.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "gradeBand": { "type": "string" },
+        "deadlineText": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "entryInstructions": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "gradeBand", "deadlineText", "status", "entryInstructions", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "CompetitionEntry": {
+      "title": "CompetitionEntry",
+      "description": "Student competition submission isolated to student and Admin.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "solutionText": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "REVIEWED"] },
+        "score": { "type": "integer" },
+        "feedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "solutionText", "status", "score", "feedback", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Private Admin messaging or Class Rep-Admin communication.",
+      "type": "object",
+      "properties": {
+        "channel": { "type": "string", "enum": ["PRIVATE_ADMIN", "CLASS_REP_ADMIN"] },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "participants": { "type": "array" },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "readByRecipient": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channel", "senderUid", "senderName", "senderRole", "recipientUid", "recipientName", "participants", "subject", "body", "readByRecipient", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration controlled by Admin.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string" },
+        "slogan": { "type": "string" },
+        "motto": { "type": "string" },
+        "allowStudentJoinRequests": { "type": "boolean" },
+        "maxFailedAttempts": { "type": "integer" },
+        "requireDeviceBinding": { "type": "boolean" },
+        "supportContact": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "slogan", "motto", "allowStudentJoinRequests", "maxFailedAttempts", "requireDeviceBinding", "supportContact", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit trail entry for Admin reports and user activity monitoring.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "actorRole", "action", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Protected admin registry." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "PII-isolated user accounts with role, lockout, and device lock." },
+    "/invites/{emailKey}": { "schema": { "$ref": "#/entities/AccountInvite" }, "description": "Admin pre-authorized account invites keyed by lowercase email." },
+    "/classrooms/{classId}": { "schema": { "$ref": "#/entities/Classroom" }, "description": "Mathematics classrooms." },
+    "/classrooms/{classId}/materials/{materialId}": { "schema": { "$ref": "#/entities/StudyMaterial" }, "description": "Classroom study materials." },
+    "/classrooms/{classId}/assessments/{assessmentId}": { "schema": { "$ref": "#/entities/Assessment" }, "description": "Classroom tests and exams." },
+    "/classrooms/{classId}/marks/{markId}": { "schema": { "$ref": "#/entities/MarkRecord" }, "description": "Student marks inside a classroom." },
+    "/classrooms/{classId}/announcements/{announcementId}": { "schema": { "$ref": "#/entities/Announcement" }, "description": "Classroom announcements." },
+    "/classrooms/{classId}/attendance/{attendanceId}": { "schema": { "$ref": "#/entities/AttendanceRecord" }, "description": "Classroom attendance records." },
+    "/classrooms/{classId}/whiteboard_strokes/{strokeId}": { "schema": { "$ref": "#/entities/WhiteboardStroke" }, "description": "Collaborative classroom whiteboard strokes." },
+    "/competitions/{competitionId}": { "schema": { "$ref": "#/entities/Competition" }, "description": "Mathematics competitions managed by Admin." },
+    "/competitions/{competitionId}/entries/{studentUid}": { "schema": { "$ref": "#/entities/CompetitionEntry" }, "description": "Student competition entries." },
+    "/messages/{messageId}": { "schema": { "$ref": "#/entities/Message" }, "description": "Private Admin and Class Rep communications." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/PlatformSettings" }, "description": "Platform configuration." },
+    "/activity_logs/{logId}": { "schema": { "$ref": "#/entities/ActivityLog" }, "description": "Immutable activity logs for Admin reports." }
+  }
+}

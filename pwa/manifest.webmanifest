@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "INKABI MATHEMATICS 23RD",
+  "short_name": "Inkabi Math 23rd",
+  "description": "Educate • Learn • Excel — Sinqobile Sisazonqoba Futhi!!! Online mathematics learning platform for Admin, Teachers, Students, and Class Representatives.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#061326",
+  "theme_color": "#0B2244",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Open Classrooms",
+      "short_name": "Classes",
+      "url": "./#classes",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Competitions",
+      "short_name": "Compete",
+      "url": "./#competitions",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
