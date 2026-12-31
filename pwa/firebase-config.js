@@ -12,12 +12,12 @@
  *    (e.g., `gen-lang-client-0196461667.web.app` or your GitHub Pages domain).
  */
 export const FIREBASE_CONFIG = {
-  apiKey: "PASTE_FIREBASE_WEB_APP_API_KEY",
+  apiKey: "AIzaSyDXjnGAXG2OR3LR6YjLUjsBe2dolg5NU_g",
   authDomain: "gen-lang-client-0196461667.firebaseapp.com",
   projectId: "gen-lang-client-0196461667",
   storageBucket: "gen-lang-client-0196461667.firebasestorage.app",
   messagingSenderId: "803757129273",
-  appId: "PASTE_FIREBASE_WEB_APP_ID"
+  appId: "1:803757129273:web:f3061daece5eab13bbd7e8"
 };
 
 export const FIRESTORE_DATABASE_ID =
